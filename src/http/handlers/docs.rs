@@ -6,7 +6,7 @@ use crate::support::scalar::{self, Layout, ScalarConfig, Theme};
 pub async fn show() -> laravel::Result<Response> {
     let config = ScalarConfig {
         title: Some("Todo API".to_owned()),
-        spec_url: Some("/openapi.json".to_owned()),
+        spec_url: Some("/api/v1/openapi.json".to_owned()),
         theme: Theme::Fastify,
         layout: Layout::Classic,
         ..Default::default()
@@ -65,6 +65,12 @@ fn openapi_spec() -> Value {
             "version": "1.0.0",
             "description": "Simple API for managing todo items."
         },
+        "servers": [
+            {
+                "url": "/api/v1",
+                "description": "API v1"
+            }
+        ],
         "paths": {
             "/todos": {
                 "get": {
@@ -185,7 +191,7 @@ fn openapi_spec() -> Value {
                     }
                 }
             },
-            "/api/version": {
+            "/version": {
                 "get": {
                     "summary": "Framework version",
                     "description": "Returns the installed Laravel for Rust framework version.",
@@ -206,17 +212,6 @@ fn openapi_spec() -> Value {
                                 }
                             }
                         }
-                    }
-                }
-            },
-            "/up": {
-                "get": {
-                    "summary": "Health check",
-                    "description": "Returns 200 OK when the application is healthy.",
-                    "operationId": "healthCheck",
-                    "tags": ["System"],
-                    "responses": {
-                        "200": { "description": "Application is healthy" }
                     }
                 }
             }
