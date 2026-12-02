@@ -65,7 +65,11 @@ npm run build
 cargo run
 ```
 
-A aplicação ficará disponível em `http://localhost:8000`.
+Com a aplicação em execução:
+
+- **Frontend (Inertia + React)**: `http://localhost:8000/`
+- **Documentação interativa (Scalar)**: `http://localhost:8000/api/v1/docs` (ou `http://localhost:8000/docs`)
+- **OpenAPI JSON**: `http://localhost:8000/api/v1/openapi.json`
 
 ## Rotas disponíveis
 
@@ -93,7 +97,7 @@ A aplicação ficará disponível em `http://localhost:8000`.
 
 | Método | Rota | Descrição |
 | --- | --- | --- |
-| `GET` | `/` | Página inicial (Inertia + React) |
+| `GET` | `/` | Frontend do Todo App (Inertia + React + Tailwind) |
 | `GET` | `/up` | Health check da aplicação |
 
 ## Testes e verificação
