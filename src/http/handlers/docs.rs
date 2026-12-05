@@ -91,7 +91,7 @@ fn openapi_spec() -> Value {
                             "in": "query",
                             "required": false,
                             "description": "Filter by task priority",
-                            "schema": { "$ref": "#/components/schemas/Priority" }
+                            "schema": { "type": "string", "enum": ["low", "normal", "high"] }
                         }
                     ],
                     "responses": {
@@ -220,9 +220,7 @@ fn openapi_spec() -> Value {
             "schemas": {
                 "Priority": {
                     "type": "string",
-                    "enum": ["low", "normal", "high"],
-                    "default": "normal",
-                    "example": "normal"
+                    "enum": ["low", "normal", "high"]
                 },
                 "Todo": {
                     "type": "object",
@@ -246,7 +244,11 @@ fn openapi_spec() -> Value {
                             "maxLength": 255,
                             "example": "Review pull requests"
                         },
-                        "priority": { "$ref": "#/components/schemas/Priority" }
+                        "priority": {
+                            "$ref": "#/components/schemas/Priority",
+                            "default": "normal",
+                            "example": "normal"
+                        }
                     }
                 },
                 "UpdateTodo": {
